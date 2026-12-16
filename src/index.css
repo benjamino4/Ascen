@@ -1,0 +1,548 @@
+@import "tailwindcss";
+@import "@kongyo2/cards-css/styles.css" layer(base);
+
+@layer base {
+  :root {
+    --font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #05060C;
+    color: #F8FAFC;
+    font-family: var(--font-sans);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+/* STRICT GPU-ONLY KEYFRAMES: ONLY transform AND opacity */
+@keyframes sigilSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sigilSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gravitySuction {
+  0% {
+    transform: translate3d(var(--sx, 110px), var(--sy, -72px), 0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.88;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) scale(0.18);
+    opacity: 0;
+  }
+}
+
+@keyframes windowEnter {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.97) translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.92;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes floatDamage {
+  0% {
+    transform: translate3d(0, 8px, 0) scale(0.8);
+    opacity: 0;
+  }
+  25% {
+    transform: translate3d(0, -6px, 0) scale(1.1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate3d(0, -20px, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, -32px, 0) scale(0.92);
+    opacity: 0;
+  }
+}
+
+@keyframes cardProjectIn {
+  0% {
+    transform: translate3d(0, 44px, 0) scale(1.16) rotate(-4deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translate3d(0, -4px, 0) scale(0.97) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes opponentStreakIn {
+  0% {
+    transform: translate3d(0, -44px, 0) scale(1.16) rotate(4deg);
+    opacity: 0;
+  }
+  65% {
+    transform: translate3d(0, 4px, 0) scale(0.97) rotate(-1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes arenaShatter {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02) rotate(1deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(0.28) rotate(-6deg);
+    opacity: 0;
+  }
+}
+
+@keyframes ariseErupt {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.45;
+  }
+  55% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes beamStrike {
+  0% {
+    transform: scaleY(0.15);
+    opacity: 0;
+  }
+  35% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1.08);
+    opacity: 0;
+  }
+}
+
+@keyframes tetherPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes telegraphPulse {
+  0%, 100% {
+    transform: scale(0.94);
+    opacity: 0.48;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.96;
+  }
+}
+
+@keyframes cardSlamImpact {
+  0% {
+    transform: translate3d(0, 26px, 0) scale(1.22);
+    opacity: 0.35;
+  }
+  58% {
+    transform: translate3d(0, -3px, 0) scale(0.95);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes slamDustBurst {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes clashExplosion {
+  0% {
+    transform: scale(0.26) rotate(-10deg);
+    opacity: 0.98;
+  }
+  45% {
+    transform: scale(1.08) rotate(4deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.36) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hitFlashBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  25%, 65% {
+    opacity: 0.32;
+  }
+  45%, 85% {
+    opacity: 1;
+  }
+}
+
+@keyframes rarityHaloPulse {
+  0%, 100% {
+    transform: scale(0.97);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.96;
+  }
+}
+
+@layer components {
+  .rpg-display-font {
+    font-family: var(--font-display);
+  }
+
+  .rpg-contain {
+    contain: layout paint;
+  }
+
+  /* Major container #1: Sculpted Obsidian Window Chassis */
+  .rpg-sculpted-bezel {
+    background: linear-gradient(175deg, #272B47 0%, #121526 26%, #090C16 84%, #05060C 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(210, 240, 255, 0.32),
+      0 18px 40px rgba(0, 0, 0, 0.88);
+  }
+
+  /* Pre-tinted liquid-glass well WITHOUT backdrop-filter */
+  .rpg-recessed-well {
+    background: linear-gradient(
+      172deg,
+      rgba(12, 18, 36, 0.95) 0%,
+      rgba(7, 10, 20, 0.94) 55%,
+      rgba(5, 7, 15, 0.97) 100%
+    );
+  }
+
+  /* Pre-tinted obsidian panel WITHOUT backdrop-filter or box-shadow */
+  .rpg-liquid-glass {
+    background: linear-gradient(
+      168deg,
+      rgba(15, 20, 38, 0.92) 0%,
+      rgba(7, 10, 20, 0.94) 65%,
+      rgba(5, 6, 13, 0.97) 100%
+    );
+  }
+
+  .rpg-obsidian-frame {
+    background: linear-gradient(168deg, rgba(11, 14, 24, 0.95) 0%, rgba(5, 6, 12, 0.98) 100%);
+    border: 1px solid rgba(139, 92, 246, 0.42);
+  }
+
+  /* Major container #2: Enter Scenario Keystone Slab */
+  .rpg-keystone-slab {
+    clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 42%, calc(100% - 12px) 100%, 12px 100%, 0 42%);
+    background: linear-gradient(176deg, #272B4A 0%, #0D101D 46%, #05060C 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgba(210, 240, 255, 0.42),
+      0 10px 24px rgba(0, 0, 0, 0.9);
+  }
+
+  .rpg-blade-plate {
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+    background:
+      radial-gradient(circle at 18% 50%, rgba(239, 68, 68, 0.28), transparent 52%),
+      radial-gradient(circle at 86% 50%, rgba(139, 92, 246, 0.22), transparent 54%),
+      linear-gradient(175deg, rgba(24, 16, 32, 0.95) 0%, rgba(5, 6, 12, 0.98) 100%);
+  }
+
+  .rpg-hex-orb {
+    clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  }
+
+  .rpg-bevel-cta {
+    clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+    border-top: 1px solid rgba(210, 240, 255, 0.42);
+    border-bottom: 2px solid rgba(5, 3, 18, 0.88);
+  }
+}
+
+/* Chromatic edge highlight via crisp border tinting (NO filter: drop-shadow) */
+.rpg-chromatic-fringe {
+  outline: 1px solid rgba(6, 182, 212, 0.22);
+}
+
+.rpg-engraved-title {
+  font-family: var(--font-display);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.92);
+}
+
+.rpg-energy-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(139, 92, 246, 0.55) 25%, rgba(6, 182, 212, 0.78) 50%, rgba(139, 92, 246, 0.55) 75%, transparent 100%);
+}
+
+.rpg-chamfer {
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+}
+
+.rpg-chamfer-sm {
+  clip-path: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
+}
+
+.rpg-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Layout-free scaleX progress/HP/timer fill */
+.rpg-bar-fill {
+  transform-origin: left center;
+  will-change: transform;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Active GPU-only animation classes (<=12 simultaneously active) */
+.animate-window-enter {
+  animation: windowEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-gravity-suction {
+  will-change: transform, opacity;
+  animation: gravitySuction var(--suck-dur, 11s) ease-in-out var(--suck-delay, 0s) infinite;
+}
+
+.animate-sigil-spin {
+  will-change: transform;
+  animation: sigilSpin 22s linear infinite;
+}
+
+.animate-sigil-spin-reverse {
+  will-change: transform;
+  animation: sigilSpinReverse 18s linear infinite;
+}
+
+.animate-shockwave {
+  will-change: transform, opacity;
+  animation: shockwaveExpand 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-dmg {
+  will-change: transform, opacity;
+  animation: floatDamage 850ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-project {
+  will-change: transform, opacity;
+  animation: cardProjectIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-opponent-streak {
+  will-change: transform, opacity;
+  animation: opponentStreakIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-arena-shatter {
+  will-change: transform, opacity;
+  animation: arenaShatter 600ms cubic-bezier(0.32, 0, 0.67, 0) forwards;
+}
+
+.animate-arise-erupt {
+  will-change: transform, opacity;
+  animation: ariseErupt 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-beam-strike {
+  will-change: transform, opacity;
+  animation: beamStrike 400ms ease-out forwards;
+}
+
+.animate-tether-pulse {
+  will-change: opacity;
+  animation: tetherPulse 2.4s ease-in-out infinite;
+}
+
+.animate-telegraph-pulse {
+  will-change: transform, opacity;
+  animation: telegraphPulse 720ms ease-in-out infinite;
+}
+
+.animate-card-slam {
+  will-change: transform, opacity;
+  animation: cardSlamImpact 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slam-dust {
+  will-change: transform, opacity;
+  animation: slamDustBurst 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-clash-explosion {
+  will-change: transform, opacity;
+  animation: clashExplosion 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hit-flash {
+  will-change: opacity;
+  animation: hitFlashBlink 420ms ease-in-out 1;
+}
+
+.animate-rarity-halo {
+  will-change: transform, opacity;
+  animation: rarityHaloPulse 1.6s ease-in-out infinite;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* @kongyo2/cards-css low-end Android overrides: keep tilt + sheen/glare with ZERO translateZ magnification or blend/filter/shadow cost */
+.rpg-holo-shell.holo-card,
+.rpg-holo-shell .holo-card__translater,
+.rpg-holo-shell .holo-card__rotator,
+.rpg-holo-shell .holo-card__front,
+.rpg-holo-shell .holo-card__content,
+.rpg-holo-shell .holo-card__shine,
+.rpg-holo-shell .holo-card__glare {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: none !important;
+}
+
+.rpg-holo-shell .holo-card__translater {
+  --translate-z: 0px !important;
+  transform: translate3d(var(--translate-x, 0px), var(--translate-y, 0px), 0px)
+    scale(var(--card-scale, 1)) !important;
+}
+
+.rpg-holo-shell .holo-card__front {
+  display: grid;
+  overflow: hidden;
+}
+
+.rpg-holo-shell .holo-card__content,
+.rpg-holo-shell .holo-card__shine,
+.rpg-holo-shell .holo-card__glare {
+  grid-area: 1 / 1;
+}
+
+.rpg-holo-shell {
+  --hc-glare-opacity: 0.16;
+  --hc-shine-opacity: 0.22;
+}
+
+.rpg-holo-shell .holo-card__shine,
+.rpg-holo-shell .holo-card__shine::before,
+.rpg-holo-shell .holo-card__shine::after,
+.rpg-holo-shell .holo-card__glare,
+.rpg-holo-shell .holo-card__layer {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  border-radius: 0 !important;
+  pointer-events: none;
+}
+
+.rpg-holo-shell[data-effect="none"] .holo-card__shine {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-window-enter,
+  .animate-gravity-suction,
+  .animate-sigil-spin,
+  .animate-sigil-spin-reverse,
+  .animate-shockwave,
+  .animate-float-dmg,
+  .animate-card-project,
+  .animate-opponent-streak,
+  .animate-arena-shatter,
+  .animate-arise-erupt,
+  .animate-beam-strike,
+  .animate-tether-pulse,
+  .animate-telegraph-pulse,
+  .animate-card-slam,
+  .animate-slam-dust,
+  .animate-clash-explosion,
+  .animate-hit-flash,
+  .animate-rarity-halo {
+    animation: none;
+  }
+}
